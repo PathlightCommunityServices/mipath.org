@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us | Pathlight Community Services</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Tienne:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #303e7a;
+      --navy-deep: #1e2852;
+      --navy-ink: #182042;
+      --slate: #525975;
+      --surface: #ffffff;
+      --surface-muted: #f4f6fa;
+      --footer-bg: #e6e9ef;
+      --border: #e3e7f0;
+      --text-primary: #252c42;
+      --text-secondary: #535c75;
+      --accent-soft: rgba(255, 255, 255, 0.14);
+      --radius-card: 12px;
+      --radius-pill: 999px;
+      --shadow-card: 0 14px 34px rgba(24, 32, 66, 0.08), 0 2px 8px rgba(24, 32, 66, 0.04);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--text-primary);
+      background-color: var(--surface-muted);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    :focus-visible {
+      outline: 2px solid #9ec9e2;
+      outline-offset: 3px;
+    }
+
+    /* Subpage Hero + Floating Header */
+    .subpage-banner {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 75% 65% at 84% 22%, rgba(158, 201, 226, 0.2), transparent 60%),
+        radial-gradient(ellipse 65% 55% at 18% 78%, rgba(97, 127, 254, 0.16), transparent 62%),
+        linear-gradient(145deg, #273469 0%, var(--navy) 52%, var(--navy-deep) 100%);
+      color: var(--surface);
+      padding-bottom: 132px;
+    }
+
+    .hero-backdrop {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .hero-backdrop::before {
+      content: "";
+      position: absolute;
+      inset: -35% -15%;
+      background: linear-gradient(
+        118deg,
+        transparent 24%,
+        rgba(255, 255, 255, 0.045) 34%,
+        rgba(255, 255, 255, 0.015) 42%,
+        transparent 50%,
+        rgba(158, 201, 226, 0.06) 62%,
+        transparent 74%
+      );
+      transform: rotate(-4deg);
+    }
+
+    .hero-backdrop::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+      background-size: 28px 28px;
+      opacity: 0.22;
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.25) 75%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.25) 75%, transparent 100%);
+    }
+
+    .site-header {
+      position: relative;
+      z-index: 10;
+      padding: 26px 24px 12px;
+      text-align: center;
+    }
+
+    .brand-logo {
+      display: inline-block;
+      margin-bottom: 14px;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .brand-logo:hover {
+      transform: translateY(-1px);
+      opacity: 0.95;
+    }
+
+    .brand-logo img {
+      display: block;
+      max-height: 76px;
+      width: auto;
+      margin: 0 auto;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      gap: 30px;
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 2px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.92);
+      text-shadow: 0 2px 8px rgba(10, 15, 38, 0.45);
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .nav-link:hover,
+    .nav-item.active > .nav-link {
+      color: var(--surface);
+      border-bottom-color: var(--surface);
+    }
+
+    /* Mobile Drawer Controls */
+    .menu-toggle {
+      display: none;
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 30;
+      background: rgba(18, 25, 54, 0.55);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      padding: 9px;
+      cursor: pointer;
+      color: var(--surface);
+    }
+
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 17, 38, 0.55);
+      backdrop-filter: blur(2px);
+      z-index: 40;
+    }
+
+    .mobile-drawer {
+      position: fixed;
+      top: 0;
+      right: -300px;
+      width: 300px;
+      height: 100%;
+      background-color: var(--navy-ink);
+      color: var(--surface);
+      z-index: 50;
+      transition: right 0.28s ease;
+      overflow-y: auto;
+      box-shadow: -8px 0 24px rgba(0, 0, 0, 0.25);
+    }
+
+    .mobile-drawer.open {
+      right: 0;
+    }
+
+    .drawer-backdrop.open {
+      display: block;
+    }
+
+    .drawer-header {
+      padding: 22px 20px;
+      text-align: center;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .drawer-menu {
+      list-style: none;
+      margin: 0;
+      padding: 8px 0;
+    }
+
+    .drawer-menu a {
+      display: block;
+      padding: 13px 24px;
+      font-size: 14px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.9);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .drawer-menu a:hover,
+    .drawer-menu .active > a {
+      background-color: rgba(255, 255, 255, 0.08);
+      color: var(--surface);
+    }
+
+    .container {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .subpage-hero-body {
+      max-width: 760px;
+      padding-top: 44px;
+    }
+
+    .subpage-hero-body h1 {
+      margin: 0 0 14px;
+      font-size: clamp(2.2rem, 4.4vw, 3.1rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      color: var(--surface);
+      text-shadow: 0 4px 18px rgba(10, 15, 38, 0.35);
+    }
+
+    .subpage-hero-body p {
+      margin: 0;
+      font-family: 'Tienne', Georgia, serif;
+      font-size: clamp(1.04rem, 1.7vw, 1.18rem);
+      line-height: 1.62;
+      color: rgba(255, 255, 255, 0.96);
+      text-shadow: 0 2px 12px rgba(10, 15, 38, 0.45);
+    }
+
+    /* Main Content Card */
+    .about-main {
+      background-color: var(--surface-muted);
+      padding: 0 24px 76px;
+    }
+
+    .about-sheet {
+      position: relative;
+      z-index: 10;
+      max-width: 960px;
+      margin: -72px auto 0;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 44px 44px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 34px;
+      padding-bottom: 30px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .stat-box {
+      background-color: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+      text-align: center;
+    }
+
+    .stat-value {
+      display: block;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .about-prose p {
+      margin: 0 0 18px;
+      color: var(--text-primary);
+      font-size: 1rem;
+      line-height: 1.72;
+    }
+
+    .about-prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    .populations-box {
+      margin-top: 32px;
+      background-color: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--navy);
+      border-radius: 10px;
+      padding: 24px 26px;
+    }
+
+    .populations-box h2 {
+      margin: 0 0 14px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--navy-ink);
+    }
+
+    .populations-list {
+      margin: 0;
+      padding-left: 20px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px 24px;
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+    }
+
+    .about-actions {
+      margin-top: 34px;
+      padding-top: 26px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 24px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      border-radius: var(--radius-pill);
+      background-color: var(--navy);
+      color: var(--surface);
+      border: 1.5px solid var(--navy);
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--navy-deep);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 24px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      border-radius: var(--radius-pill);
+      background-color: transparent;
+      color: var(--navy-ink);
+      border: 1.5px solid #c9d1e3;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--surface-muted);
+      border-color: var(--navy);
+    }
+
+    /* Slate Brand Band & Footer */
+    .brand-band {
+      background: linear-gradient(180deg, var(--slate) 0%, #484f6b 100%);
+      padding: 56px 24px;
+      text-align: center;
+    }
+
+    .brand-band-inner {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .brand-band img {
+      display: inline-block;
+      max-width: 100%;
+      width: 340px;
+      height: auto;
+      border-radius: 8px;
+      opacity: 0.95;
+    }
+
+    .double-divider {
+      margin-top: 28px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .site-footer {
+      background-color: var(--footer-bg);
+      color: var(--text-secondary);
+      padding: 24px;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 767px) {
+      .nav-list {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .subpage-banner {
+        padding-bottom: 56px;
+      }
+
+      .subpage-hero-body {
+        padding-top: 28px;
+        text-align: center;
+      }
+
+      .about-main {
+        padding: 0 16px 48px;
+      }
+
+      .about-sheet {
+        margin-top: 12px;
+        padding: 26px 20px;
+      }
+
+      .stats-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .populations-list {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="subpage-banner">
+    <div class="hero-backdrop" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <a class="brand-logo" href="index.html" aria-label="Pathlight Community Services">
+        <img src="https://static.mipath.org/assets/shared/transwhite.png" alt="Pathlight Community Services" />
+      </a>
+
+      <nav aria-label="Main Navigation">
+        <ul class="nav-list">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item active"><a class="nav-link" href="about-us.html">About Us</a></li>
+          <li class="nav-item"><a class="nav-link" href="careers.html">Careers</a></li>
+          <li class="nav-item"><a class="nav-link" href="https://referral.mipath.org/">Client Referral</a></li>
+          <li class="nav-item"><a class="nav-link" href="https://staff.mipath.org">Staff Login</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <button class="menu-toggle" type="button" aria-label="Open Menu" aria-expanded="false" aria-controls="mobile-drawer">
+      <svg viewBox="0 0 1536 1896.0833" width="20" height="20" fill="currentColor" aria-hidden="true">
+        <path d="M1536 1344v128q0 26-19 45t-45 19H64q-26 0-45-19t-19-45v-128q0-26 19-45t45-19h1408q26 0 45 19t19 45zm0-512v128q0 26-19 45t-45 19H64q-26 0-45-19T0 960V832q0-26 19-45t45-19h1408q26 0 45 19t19 45zm0-512v128q0 26-19 45t-45 19H64q-26 0-45-19T0 448V320q0-26 19-45t45-19h1408q26 0 45 19t19 45z"></path>
+      </svg>
+    </button>
+
+    <main class="container">
+      <div class="subpage-hero-body">
+        <h1>About Us</h1>
+        <p>Pathlight Community Services is the leading provider of support services for individuals with mental illness, disabilities, and vulnerabilities in southeastern Michigan.</p>
+      </div>
+    </main>
+  </div>
+
+  <div id="drawer-backdrop" class="drawer-backdrop"></div>
+  <aside id="mobile-drawer" class="mobile-drawer" aria-label="Mobile Navigation">
+    <div class="drawer-header">
+      <a href="index.html">Pathlight Community Services</a>
+    </div>
+    <ul class="drawer-menu">
+      <li><a href="index.html">Home</a></li>
+      <li class="active"><a href="about-us.html">About Us</a></li>
+      <li><a href="careers.html">Careers</a></li>
+      <li><a href="https://referral.mipath.org/">Client Referral</a></li>
+      <li><a href="https://staff.mipath.org">Staff Login</a></li>
+    </ul>
+  </aside>
+
+  <section class="about-main" aria-label="About Pathlight Community Services">
+    <div class="about-sheet">
+      <div class="stats-strip">
+        <div class="stat-box">
+          <span class="stat-value">400+</span>
+          <span class="stat-label">Staff Members Across Michigan</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-value">300+</span>
+          <span class="stat-label">Individuals Served Daily</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-value">2023</span>
+          <span class="stat-label">Formed via Merger of RCH &amp; SCS</span>
+        </div>
+      </div>
+
+      <div class="about-prose">
+        <p>Our compassion, range of services, and approach to care help provide our clients with the safety net they need to maintain independence, experience life, and be contributing members of the community they live in.</p>
+
+        <p>For vulnerable and disabled individuals, the ordinary demands of life can sometimes seem insurmountable when attempted alone. Pathlight builds a “community of support” that bridges the gap between what a person can accomplish on his or her own and what is needed for full participation in community life. Our approach is to provide individualized social services that promote dignity and independence.</p>
+
+        <p>Pathlight Community Services is a private, 501(c)(3), non-profit human service organization that provides individualized mental health, housing and related support services to people with psychiatric and other disabilities throughout southeastern Michigan. We employ over 400 staff members who daily serve 300+ people who live in Michigan. Pathlight was formed in 2023 as a merger of Renaissance Community Homes and Synod Community Services.</p>
+
+        <p>Today, our clients' needs have directed the expansion of our services to include a wide variety of housing options in both staffed and non-staffed settings. We also provide additional individual services available to anyone in need, whether they participate in our housing options or not. These include financial advocacy, health-related services, and personal enrichment and assistance services such as grooming, food and nutrition, and music therapy.</p>
+      </div>
+
+      <div class="populations-box">
+        <h2>Populations We Serve</h2>
+        <ul class="populations-list">
+          <li>Individuals with mental illness</li>
+          <li>Developmental disabilities</li>
+          <li>Substance abuse disorders</li>
+          <li>The medically fragile</li>
+        </ul>
+      </div>
+
+      <div class="about-actions">
+        <a class="btn-primary" href="https://referral.mipath.org/">Client Referral</a>
+        <a class="btn-secondary" href="index.html#contact">Contact Us</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="custom" class="brand-band">
+    <div class="brand-band-inner">
+      <img src="https://static.mipath.org/assets/shared/400x225-small-logo.png" alt="Pathlight Community Services Logo" width="400" height="225" />
+      <div class="double-divider"></div>
+    </div>
+  </section>
+
+  <footer id="copyright" class="site-footer">
+    <div>© 2026 Pathlight Community Services</div>
+  </footer>
+
+  <script>
+    const toggleBtn = document.querySelector('.menu-toggle');
+    const drawer = document.getElementById('mobile-drawer');
+    const backdrop = document.getElementById('drawer-backdrop');
+
+    function setDrawerOpen(isOpen) {
+      drawer.classList.toggle('open', isOpen);
+      backdrop.classList.toggle('open', isOpen);
+      toggleBtn.setAttribute('aria-expanded', String(isOpen));
+    }
+
+    toggleBtn.addEventListener('click', () => {
+      setDrawerOpen(!drawer.classList.contains('open'));
+    });
+
+    backdrop.addEventListener('click', () => setDrawerOpen(false));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') setDrawerOpen(false);
+    });
+  </script>
+</body>
+</html>

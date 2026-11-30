@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Careers | Pathlight Community Services</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Tienne:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #303e7a;
+      --navy-deep: #1e2852;
+      --navy-ink: #182042;
+      --slate: #525975;
+      --surface: #ffffff;
+      --surface-muted: #f4f6fa;
+      --footer-bg: #e6e9ef;
+      --border: #e3e7f0;
+      --text-primary: #252c42;
+      --text-secondary: #535c75;
+      --accent-soft: rgba(255, 255, 255, 0.14);
+      --radius-card: 12px;
+      --radius-pill: 999px;
+      --shadow-card: 0 14px 34px rgba(24, 32, 66, 0.08), 0 2px 8px rgba(24, 32, 66, 0.04);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--text-primary);
+      background-color: var(--surface-muted);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    :focus-visible {
+      outline: 2px solid #9ec9e2;
+      outline-offset: 3px;
+    }
+
+    /* Subpage Hero + Floating Header */
+    .subpage-banner {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 75% 65% at 84% 22%, rgba(158, 201, 226, 0.2), transparent 60%),
+        radial-gradient(ellipse 65% 55% at 18% 78%, rgba(97, 127, 254, 0.16), transparent 62%),
+        linear-gradient(145deg, #273469 0%, var(--navy) 52%, var(--navy-deep) 100%);
+      color: var(--surface);
+      padding-bottom: 132px;
+    }
+
+    .hero-backdrop {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .hero-backdrop::before {
+      content: "";
+      position: absolute;
+      inset: -35% -15%;
+      background: linear-gradient(
+        118deg,
+        transparent 24%,
+        rgba(255, 255, 255, 0.045) 34%,
+        rgba(255, 255, 255, 0.015) 42%,
+        transparent 50%,
+        rgba(158, 201, 226, 0.06) 62%,
+        transparent 74%
+      );
+      transform: rotate(-4deg);
+    }
+
+    .hero-backdrop::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+      background-size: 28px 28px;
+      opacity: 0.22;
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.25) 75%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.25) 75%, transparent 100%);
+    }
+
+    .site-header {
+      position: relative;
+      z-index: 10;
+      padding: 26px 24px 12px;
+      text-align: center;
+    }
+
+    .brand-logo {
+      display: inline-block;
+      margin-bottom: 14px;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .brand-logo:hover {
+      transform: translateY(-1px);
+      opacity: 0.95;
+    }
+
+    .brand-logo img {
+      display: block;
+      max-height: 76px;
+      width: auto;
+      margin: 0 auto;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      gap: 30px;
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 2px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.92);
+      text-shadow: 0 2px 8px rgba(10, 15, 38, 0.45);
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .nav-link:hover,
+    .nav-item.active > .nav-link {
+      color: var(--surface);
+      border-bottom-color: var(--surface);
+    }
+
+    /* Mobile Drawer Controls */
+    .menu-toggle {
+      display: none;
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 30;
+      background: rgba(18, 25, 54, 0.55);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      padding: 9px;
+      cursor: pointer;
+      color: var(--surface);
+    }
+
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 17, 38, 0.55);
+      backdrop-filter: blur(2px);
+      z-index: 40;
+    }
+
+    .mobile-drawer {
+      position: fixed;
+      top: 0;
+      right: -300px;
+      width: 300px;
+      height: 100%;
+      background-color: var(--navy-ink);
+      color: var(--surface);
+      z-index: 50;
+      transition: right 0.28s ease;
+      overflow-y: auto;
+      box-shadow: -8px 0 24px rgba(0, 0, 0, 0.25);
+    }
+
+    .mobile-drawer.open {
+      right: 0;
+    }
+
+    .drawer-backdrop.open {
+      display: block;
+    }
+
+    .drawer-header {
+      padding: 22px 20px;
+      text-align: center;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .drawer-menu {
+      list-style: none;
+      margin: 0;
+      padding: 8px 0;
+    }
+
+    .drawer-menu a {
+      display: block;
+      padding: 13px 24px;
+      font-size: 14px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.9);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .drawer-menu a:hover,
+    .drawer-menu .active > a {
+      background-color: rgba(255, 255, 255, 0.08);
+      color: var(--surface);
+    }
+
+    .container {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .subpage-hero-body {
+      max-width: 760px;
+      padding-top: 44px;
+    }
+
+    .subpage-hero-body h1 {
+      margin: 0 0 14px;
+      font-size: clamp(2.2rem, 4.4vw, 3.1rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      color: var(--surface);
+      text-shadow: 0 4px 18px rgba(10, 15, 38, 0.35);
+    }
+
+    .subpage-hero-body p {
+      margin: 0 0 24px;
+      font-family: 'Tienne', Georgia, serif;
+      font-size: clamp(1.04rem, 1.7vw, 1.18rem);
+      line-height: 1.62;
+      color: rgba(255, 255, 255, 0.96);
+      text-shadow: 0 2px 12px rgba(10, 15, 38, 0.45);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 26px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--surface);
+      border: 1.5px solid rgba(255, 255, 255, 0.78);
+      border-radius: var(--radius-pill);
+      background-color: var(--accent-soft);
+      backdrop-filter: blur(4px);
+      transition: background-color 0.22s ease, border-color 0.22s ease, transform 0.22s ease;
+    }
+
+    .btn-outline:hover {
+      background-color: var(--surface);
+      border-color: var(--surface);
+      color: var(--navy-ink);
+      transform: translateY(-1px);
+    }
+
+    /* Main Content Card */
+    .careers-main {
+      background-color: var(--surface-muted);
+      padding: 0 24px 76px;
+    }
+
+    .careers-sheet {
+      position: relative;
+      z-index: 10;
+      max-width: 960px;
+      margin: -72px auto 0;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 44px 44px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .apply-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      background-color: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--navy);
+      border-radius: 10px;
+      padding: 20px 24px;
+      margin-bottom: 30px;
+    }
+
+    .apply-banner h2 {
+      margin: 0 0 4px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--navy-ink);
+    }
+
+    .apply-banner p {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 24px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      border-radius: var(--radius-pill);
+      background-color: var(--navy);
+      color: var(--surface);
+      border: 1.5px solid var(--navy);
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--navy-deep);
+      transform: translateY(-1px);
+    }
+
+    .careers-prose p {
+      margin: 0 0 18px;
+      color: var(--text-primary);
+      font-size: 1rem;
+      line-height: 1.72;
+    }
+
+    .perks-section {
+      margin-top: 32px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+    }
+
+    .perks-section h2 {
+      margin: 0 0 18px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--navy-ink);
+    }
+
+    .perks-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .perk-card {
+      background-color: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+    }
+
+    .perk-title {
+      display: block;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--navy-ink);
+      margin-bottom: 6px;
+    }
+
+    .perk-desc {
+      margin: 0;
+      font-size: 0.92rem;
+      line-height: 1.58;
+      color: var(--text-secondary);
+    }
+
+    .job-desc-link {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--navy);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .job-desc-link:hover {
+      color: var(--navy-deep);
+    }
+
+    .compliance-box {
+      margin-top: 32px;
+      background-color: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 22px 24px;
+    }
+
+    .compliance-box p {
+      margin: 0 0 14px;
+      font-size: 0.92rem;
+      line-height: 1.65;
+      color: var(--text-secondary);
+    }
+
+    .compliance-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .compliance-box a {
+      color: var(--navy);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Slate Brand Band & Footer */
+    .brand-band {
+      background: linear-gradient(180deg, var(--slate) 0%, #484f6b 100%);
+      padding: 56px 24px;
+      text-align: center;
+    }
+
+    .brand-band-inner {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .brand-band img {
+      display: inline-block;
+      max-width: 100%;
+      width: 340px;
+      height: auto;
+      border-radius: 8px;
+      opacity: 0.95;
+    }
+
+    .double-divider {
+      margin-top: 28px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .site-footer {
+      background-color: var(--footer-bg);
+      color: var(--text-secondary);
+      padding: 24px;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 767px) {
+      .nav-list {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .subpage-banner {
+        padding-bottom: 56px;
+      }
+
+      .subpage-hero-body {
+        padding-top: 28px;
+        text-align: center;
+      }
+
+      .careers-main {
+        padding: 0 16px 48px;
+      }
+
+      .careers-sheet {
+        margin-top: 12px;
+        padding: 26px 20px;
+      }
+
+      .perks-list {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="subpage-banner">
+    <div class="hero-backdrop" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <a class="brand-logo" href="index.html" aria-label="Pathlight Community Services">
+        <img src="https://static.mipath.org/assets/shared/transwhite.png" alt="Pathlight Community Services" />
+      </a>
+
+      <nav aria-label="Main Navigation">
+        <ul class="nav-list">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="about-us.html">About Us</a></li>
+          <li class="nav-item active"><a class="nav-link" href="careers.html">Careers</a></li>
+          <li class="nav-item"><a class="nav-link" href="https://referral.mipath.org/">Client Referral</a></li>
+          <li class="nav-item"><a class="nav-link" href="https://staff.mipath.org">Staff Login</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <button class="menu-toggle" type="button" aria-label="Open Menu" aria-expanded="false" aria-controls="mobile-drawer">
+      <svg viewBox="0 0 1536 1896.0833" width="20" height="20" fill="currentColor" aria-hidden="true">
+        <path d="M1536 1344v128q0 26-19 45t-45 19H64q-26 0-45-19t-19-45v-128q0-26 19-45t45-19h1408q26 0 45 19t19 45zm0-512v128q0 26-19 45t-45 19H64q-26 0-45-19T0 960V832q0-26 19-45t45-19h1408q26 0 45 19t19 45zm0-512v128q0 26-19 45t-45 19H64q-26 0-45-19T0 448V320q0-26 19-45t45-19h1408q26 0 45 19t19 45z"></path>
+      </svg>
+    </button>
+
+    <main class="container">
+      <div class="subpage-hero-body">
+        <h1>Careers</h1>
+        <p>Meaningful, emotionally gratifying work supporting vulnerable adults and building a stronger community across southeastern Michigan.</p>
+        <a class="btn-outline" href="https://recruitingbypaycor.com/career/CareerHome.action?clientId=8a7883d08d19fedb018d5d060b223293&specialization=" target="_blank" rel="noopener noreferrer">Apply Online</a>
+      </div>
+    </main>
+  </div>
+
+  <div id="drawer-backdrop" class="drawer-backdrop"></div>
+  <aside id="mobile-drawer" class="mobile-drawer" aria-label="Mobile Navigation">
+    <div class="drawer-header">
+      <a href="index.html">Pathlight Community Services</a>
+    </div>
+    <ul class="drawer-menu">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about-us.html">About Us</a></li>
+      <li class="active"><a href="careers.html">Careers</a></li>
+      <li><a href="https://referral.mipath.org/">Client Referral</a></li>
+      <li><a href="https://staff.mipath.org">Staff Login</a></li>
+    </ul>
+  </aside>
+
+  <section class="careers-main" aria-label="Careers at Pathlight Community Services">
+    <div class="careers-sheet">
+      <div class="apply-banner">
+        <div>
+          <h2>Join Our Team</h2>
+          <p>Explore open opportunities and apply online to start a rewarding career with Pathlight Community Services.</p>
+        </div>
+        <a class="btn-primary" href="https://recruitingbypaycor.com/career/CareerHome.action?clientId=8a7883d08d19fedb018d5d060b223293&specialization=" target="_blank" rel="noopener noreferrer">Click Here to Apply Online</a>
+      </div>
+
+      <div class="careers-prose">
+        <p>Pathlight Community Services is committed to our charitable purpose of providing psychosocial rehabilitation services to our community by manifesting concern, sensitivity, patience and human kindness for consumers, their needs, preferences and choices. We succeed in keeping the welfare and best interests of our consumers as our primary concern through development and maintenance of programming that encourages an individual's strengths, abilities and personality and addresses the needs of the whole person.</p>
+
+        <p>Our employees are our greatest assets. They recognize and accept their role as stewards, accept professional responsibility for the services provided and take steps to provide for the growth and development of the agency and the services it offers the community.</p>
+
+        <p>The care of vulnerable or dependent individuals entails an enormous grant and acceptance of trust as well as a profound amount of responsibility for ensuring the well-being and safety of another human life. For the right person, this job can become a career, offering days that are both meaningful and emotionally gratifying. It is the perfect entry into nursing, occupational therapy, teaching, psychology or social work.</p>
+
+        <p>Pathlight Community Services realizes that the quality of care received by our consumers is dependent on the health and well-being of the people who care for them. In addition to the emotional gratification obtained from employment at Pathlight Community Services, we offer many perks to help meet the practical, daily needs of our employees:</p>
+      </div>
+
+      <div class="perks-section">
+        <h2>Employee Perks &amp; Benefits</h2>
+        <ul class="perks-list">
+          <li class="perk-card">
+            <span class="perk-title">Benefit Packages</span>
+            <p class="perk-desc">Include health, dental and life insurance, paid time off, and 401k retirement plan.</p>
+          </li>
+          <li class="perk-card">
+            <span class="perk-title">Flexible Work Schedules</span>
+            <p class="perk-desc">With many programs requiring 24-hour staffing, we are able to offer around-the-clock shifts and have employment schedules that range from occasional to full-time schedules.</p>
+          </li>
+          <li class="perk-card">
+            <span class="perk-title">Competitive Pay Rates</span>
+            <p class="perk-desc">Fair compensation designed to recognize dedicated frontline and support staff.</p>
+          </li>
+          <li class="perk-card">
+            <span class="perk-title">Advancement Opportunities</span>
+            <p class="perk-desc">Several levels of management responsibility allow staff opportunities for promotions.</p>
+          </li>
+          <li class="perk-card" style="grid-column: 1 / -1;">
+            <span class="perk-title">Variety of Locations and Job Duties</span>
+            <p class="perk-desc">Roles across residential homes and community support programs in southeastern Michigan.</p>
+            <a class="job-desc-link" href="https://drive.google.com/file/d/13sAb0FYQhpLM-IieZKKTivoaflYdo57i/view?usp=sharing" target="_blank" rel="noopener noreferrer">Direct Care Worker job description (PDF)</a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="compliance-box">
+        <p>Pathlight Community Services is an equal opportunity employer. Pathlight Community Services does not unlawfully discriminate on the basis of race, color, sex, (including pregnancy, childbirth, or related medical conditions), religion, national origin, age, height, weight, physical disability, mental disability, medical condition, family care status, veteran status, marital status or sexual orientation, or any other legally protected status. Pathlight Community Services also makes reasonable accommodations for disabled employees. This Equal Employment Opportunity policy applies to all areas of employment including recruitment, hiring, training, promotion, compensation, benefits, transfer and other terms and conditions of employment.</p>
+        <p>We use E-Verify in our hiring process. Please visit <a href="https://www.e-verify.gov" target="_blank" rel="noopener noreferrer">www.e-verify.gov</a> for more information.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="custom" class="brand-band">
+    <div class="brand-band-inner">
+      <img src="https://static.mipath.org/assets/shared/400x225-small-logo.png" alt="Pathlight Community Services Logo" width="400" height="225" />
+      <div class="double-divider"></div>
+    </div>
+  </section>
+
+  <footer id="copyright" class="site-footer">
+    <div>© 2026 Pathlight Community Services</div>
+  </footer>
+
+  <script>
+    const toggleBtn = document.querySelector('.menu-toggle');
+    const drawer = document.getElementById('mobile-drawer');
+    const backdrop = document.getElementById('drawer-backdrop');
+
+    function setDrawerOpen(isOpen) {
+      drawer.classList.toggle('open', isOpen);
+      backdrop.classList.toggle('open', isOpen);
+      toggleBtn.setAttribute('aria-expanded', String(isOpen));
+    }
+
+    toggleBtn.addEventListener('click', () => {
+      setDrawerOpen(!drawer.classList.contains('open'));
+    });
+
+    backdrop.addEventListener('click', () => setDrawerOpen(false));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') setDrawerOpen(false);
+    });
+  </script>
+</body>
+</html>
