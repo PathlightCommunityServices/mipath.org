@@ -519,8 +519,83 @@
         gap: 10px;
       }
     }
+    .cch-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+    padding: 14px 20px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(158, 201, 226, 0.45);
+    backdrop-filter: blur(6px);
+    color: var(--surface);
+    font-size: 0.94rem;
+    line-height: 1.45;
+  }
+
+  .cch-banner-content {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .cch-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    background-color: #9ec9e2;
+    color: var(--navy-ink);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .cch-banner-link {
+    font-weight: 600;
+    color: #9ec9e2;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    white-space: nowrap;
+  }
+
+  .cch-banner-link:hover {
+    color: var(--surface);
+  }
+
+  .cch-banner-close {
+    background: transparent;
+    border: none;
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 1.2rem;
+    line-height: 1;
+    cursor: pointer;
+    padding: 4px 6px;
+    border-radius: 6px;
+  }
+
+  .cch-banner-close:hover {
+    color: var(--surface);
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  @media (max-width: 767px) {
+    .cch-banner {
+      text-align: left;
+      padding: 14px 16px;
+    }
+  }
   </style>
 </head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=G-KP33JTCFSQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 <body>
   <div class="hero-banner">
     <div class="hero-backdrop" aria-hidden="true"></div>
@@ -548,6 +623,18 @@
     </button>
 
     <main class="container">
+	    <div class="cch-banner" role="region" aria-label="Information for potential CCH staff">
+  <div class="cch-banner-content">
+    <span class="cch-badge">Lenawee CCH Staff</span>
+    <span>
+	    Looking for information about the transition?  You're in the right place.
+    </span>
+    <a class="cch-banner-link" href="https://transitions.mipath.org">Go to Lenawee CCH Staff Transition Portal →</a>
+  </div>
+  <button class="cch-banner-close" type="button" aria-label="Dismiss notice" onclick="this.parentElement.style.display='none'">
+    &times;
+  </button>
+</div>
       <div class="hero-body">
         <h1>Welcome to Pathlight</h1>
         <p>Pathlight Community Services is a non-profit organization established in 2023 to design and deliver safety-net support services for vulnerable and marginalized populations.</p>
